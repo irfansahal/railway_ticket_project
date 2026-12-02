@@ -82,9 +82,11 @@ export function Navbar() {
           <Button variant="outline" className="px-4 text-rail-navy">
             Login
           </Button>
+          <Link href="/sign-up">
           <Button className="bg-rail-orange px-4 font-semibold text-rail-navy hover:brightness-95">
             Sign Up
           </Button>
+          </Link>
         </div>
 
         <Button
