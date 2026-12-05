@@ -9,6 +9,7 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
 import { Icon, LayoutDashboard, Ticket, TrainFront, Users } from "lucide-react"
+import Link from "next/link"
 
 type Role = "OPERATOR" | "ADMIN"
 
@@ -70,12 +71,16 @@ export function AppSidebar() {
             <SidebarMenu>
   {sections.map((item , indx) => (
     <SidebarMenuItem key={item.label}>
-      <h1>{item.label}</h1>
+      <h1 className="p-3 bg-gray-800">{item.label}</h1>
       {item.items.map((subitem)=>(
-        <SidebarMenuButton key={subitem.label} render={<a href={subitem.href} />}>
+        <SidebarMenuButton className="p-6" key={subitem.label} render={<Link href={subitem.href} />}>
         {/* <project.icon /> */}
-         <subitem.icon />
-        <span>{subitem.label}</span>
+         <div className="">
+          <div className="p-5 flex items-center gap-4">
+            <subitem.icon />
+        <span >{subitem.label}</span>
+          </div>
+         </div>
       </SidebarMenuButton>
       ))} 
     </SidebarMenuItem>
